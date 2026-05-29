@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Detalhes - {{ registration.student.name }}
+{% endblock %}
+
+{% block content %}
+    <a href="#" onclick="history.back(); return false;" class="btn-back">← Voltar</a>
+
+    <div class="profile-card">
+        <div class="profile-header">
+            <h2>Ficha do Estudante</h2>
+        </div>
+        <div class="profile-body">
+            <div class="profile-meta">
+                <p><strong>Nome:</strong> {{ registration.student.name }}</p>
+                <p><strong>Matrícula:</strong> <code>{{ registration.student.registration_number }}</code></p>
+                <p><strong>Curso:</strong> {{ registration.student.course }}</p>
+                <p><strong>Turma:</strong> {{ registration.class_room.description }}</p>
+                <p><strong>Componente:</strong> {{ registration.class_room.discipline.name }}</p>
+            </div>
+
+            <div class="profile-status-box {% if registration.is_failure %}box-danger{% else %}box-success{% endif %}">
+                <h3>Resumo de Frequência</h3>
+                <p><strong>Carga Horária Total:</strong> {{ registration.class_room.discipline.workload }}h</p>
+                <p><strong>Total de Faltas:</strong> {{ registration.total_absences }}h</p>
+
+                <div class="status-indicator">
+                    <strong>Situação Atual:</strong>
+                    {% if registration.is_failure %}
+                        <span class="badge badge-danger">Reprovado por Falta</span>
+                    {% else %}
+                        <span class="badge badge-success">Regular / Ativo</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-section">
+        <h3>Histórico de Ausências</h3>
+        <p class="subtitle">Registros detalhados de todas as faltas computadas.</p>
+
+        {% if registration.recordabsences_set.all %}
+            <ul class="history-timeline">
+                {% for absence in registration.recordabsences_set.all|dictsort:"date" reversed %}
+                    <li class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">{{ absence.date|date:"d/m/Y" }}</span>
+                            <span class="timeline-desc">Falta registrada ({{ registration.class_room.discipline.class_hours }} horas-aula)</span>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="success-alert-box">
+                <div class="alert-icon">🎉</div>
+                <p><strong>Excelente!</strong> Este aluno não possui nenhuma falta registrada nesta disciplina.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

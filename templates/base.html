@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Sistema de Frequência | JATI 2026</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container-header">
+            <h1>{% block title %}Sistema de Frequência{% endblock %} | JATI 2026</h1>
+            <nav class="main-nav">
+                <a href="{% url 'core:home' %}" class="nav-link">Fazer Chamada</a>
+                <a href="{% url 'core:absence_analytic' %}" class="nav-link">Painel de Análise</a>
+            </nav>
+        </div>
+    </header>
+    <main class="main-content">
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="container-content">
+            {% block content %}
+{#                O conteúdo dinamicos das outras páginas será injetado aqui#}
+            {% endblock %}
+        </div>
+    </main>
+    <footer class="main-footer">
+        <p>2026 JATI - Jornada de Aceleração á Técnologia da Informação</p>
+    </footer>
+</body>
+</html>

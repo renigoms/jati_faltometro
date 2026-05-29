@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Chamada Digital - Análises
+{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h2>Análise de Faltas</h2>
+        {% if selected_classroom %}
+            <p class="subtitle">Disciplina: <strong>{{ selected_classroom.discipline.name }}</strong></p>
+        {% endif %}
+        <div class="classroom-selection">
+            <form method="GET" id="classroom-filter">
+                {{ filter_form.class_room.label_tag }}
+                {{ filter_form.class_room }}
+            </form>
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Matricula</th>
+                    <th>Estudante</th>
+                    <th>Turma</th>
+                    <th class="text-center">Total Faltas</th>
+                    <th class="text-center">Semanas Perdidas</th>
+                    <th class="text-center">Situação Atual</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registration in registrations %}
+                    <tr class="{% if registration.is_failure %} row-danger {% endif %}">
+                        <td><code>{{ registration.student.registration_number }}</code></td>
+                        <td><strong>{{ registration.student.name }}</strong></td>
+                        <td>{{ registration.class_room.description }}</td>
+                        <td class="text-center font-bold">{{ registration.total_absences }}</td>
+                        <td class="text-center" style="color: var(--danger-color);">
+                            {{ registration.lost_weeks }}
+                        </td>
+                        <td class="text-center">
+                             {% if registration.is_failure %}
+                                 <span class="badge badge-danger">Reprovado por Falta</span>
+                            {% else %}
+                                <span class="badge badge-success">Regular / Ativo</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'core:student' registration.id %}" class="btn-detail">Ver Histórico</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center empty-message">Nenhum dado consolidado disponível para auditoria.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

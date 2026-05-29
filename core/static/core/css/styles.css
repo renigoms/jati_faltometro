@@ -1,0 +1,508 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS
+   ========================================================================== */
+:root {
+    --primary-color: #325FC3;    /* Azul Deep */
+    --secondary-color: #0095F1;  /* Azul Brilhante */
+    --accent-color: #4ECCEA;     /* Sky Blue */
+    --background-color: #f8f9fa; /* Cinza Claro Base */
+    --surface-color: #ffffff;    /* Branco para Cards/Tabelas */
+    --text-main: #333333;        /* Texto Principal */
+    --text-muted: #666666;       /* Texto Secundário */
+    --success-color: #248A4D;    /* Verde Floresta (mais escuro e menos brilhante) */
+    --success-bg: #E1F2E8;       /* Fundo verde suave */
+    --danger-color: #c62828;     /* Vermelho Reprovação/Falta */
+    --danger-bg: #ffebee;
+    --border-color: #e0e0e0;     /* Linhas e Divisores */
+    --radius: 8px;               /* Arredondamento Padrão */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. LAYOUT E ESTRUTURA GLOBAL (CONTAINERS)
+   ========================================================================== */
+.main-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.container-header, .container-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.main-nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link, .nav-link:visited {
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover, .nav-link:active {
+    color: white !important;
+    border-bottom-color: var(--secondary-color);
+}
+
+.main-content {
+    flex: 1;
+    padding: 2.5rem 0;
+}
+
+.main-footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ==========================================================================
+   3. COMPONENTES REUTILIZÁVEIS (HEADERS, BADGES, BOTÕES)
+   ========================================================================== */
+.page-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.page-header h2 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.classroom-selection {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.classroom-selection label {
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.classroom-selection select {
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-main);
+    font-size: 1rem;
+    cursor: pointer;
+    min-width: 300px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.subtitle code {
+    background-color: #e9ecef;
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border-radius: 50px;
+    text-align: center;
+}
+
+.badge-success {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+}
+
+.badge-danger {
+    background-color: var(--danger-bg);
+    color: var(--danger-color);
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn-detail {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+}
+
+.btn-detail:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-back {
+    display: inline-block;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.btn-back:hover {
+    text-decoration: underline;
+}
+
+.text-center { text-align: center; }
+.font-numeric { font-variant-numeric: tabular-nums; font-family: monospace; font-size: 1rem; }
+.font-bold {
+    font-weight: bold; /* Garante o negrito estrito no elemento */
+}
+
+/* ==========================================================================
+   4. TABELAS (CHAMADA E PAINEL ANALÍTICO)
+   ========================================================================== */
+.table-container {
+    background-color: var(--surface-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #f1f3f5;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.table-chamada th:last-child,
+.table-chamada td:last-child {
+    width: 200px;
+}
+
+.table-analise tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table-analise tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.row-danger {
+    background-color: #fff8f8;
+}
+
+.empty-message {
+    padding: 3rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* --- ESSA É A BENÇÃO QUE TINHA SUMIDO: --- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end; /* Empurra o botão de salvar todo para a direita */
+    margin-top: 1.5rem;        /* Dá um espaçamento respirável entre a tabela e o botão */
+    margin-bottom: 2rem;       /* Garante que o botão não grude no rodapé */
+}
+
+/* ==========================================================================
+   5. MÁGICA DO CHECKBOX REATIVO (TELA DE CHAMADA)
+   ========================================================================== */
+.attendance-control {
+    display: inline-block;
+}
+
+/* Oculta o quadrado nativo do checkbox */
+.attendance-checkbox {
+    display: none !important;
+}
+
+/* Customização da Label que funciona como Botão Reativo */
+.attendance-label {
+    display: inline-flex;
+    cursor: pointer;
+    padding: 0.5rem 1.5rem;
+    font-weight: bold;
+    border-radius: var(--radius);
+    user-select: none;
+    transition: all 0.2s ease-in-out;
+    border: 2px solid var(--success-color);
+    background-color: var(--success-bg);
+    color: var(--success-color);
+}
+
+/* Estado Padrão (Falso/Desmarcado): Representa PRESENÇA */
+.attendance-label .status-falta { display: none; }
+.attendance-label .status-presente { display: inline; }
+
+/* Inversão Visual quando o Checkbox Estiver Ativo (True/Marcado): Representa FALTA */
+.attendance-checkbox:checked + .attendance-label {
+    background-color: var(--danger-bg);
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+    box-shadow: 0 2px 4px rgba(198, 40, 40, 0.15);
+}
+
+.attendance-checkbox:checked + .attendance-label .status-presente { display: none; }
+.attendance-checkbox:checked + .attendance-label .status-falta { display: inline; }
+
+/* Efeito Hover sutil para dar feedback de clique */
+.attendance-label:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   6. CARD DE PERFIL INDIVIDUAL (TELA DO ALUNO)
+   ========================================================================== */
+.profile-card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+}
+
+.profile-header {
+    background-color: #f1f3f5;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-header h2 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+}
+
+.profile-body {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .profile-body { grid-template-columns: 1fr; }
+}
+
+.profile-meta p {
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+}
+
+.profile-meta code {
+    background-color: #f1f3f5;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.profile-status-box {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+}
+
+.profile-status-box h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+}
+
+.profile-status-box p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.box-success { background-color: var(--success-bg); border-color: rgba(46, 125, 50, 0.2); color: #1b5e20; }
+.box-danger { background-color: var(--danger-bg); border-color: rgba(198, 40, 40, 0.2); color: #b71c1c; }
+
+.status-indicator {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 0.5rem;
+}
+
+/* ==========================================================================
+   7. LINHA DO TEMPO / TIMELINE DE FALTAS (TELA DO ALUNO)
+   ========================================================================== */
+.history-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.history-timeline {
+    list-style: none;
+    position: relative;
+    padding-left: 30px;
+    margin-top: 1.5rem;
+}
+
+/* Haste vertical da linha do tempo */
+.history-timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 5px;
+    bottom: 5px;
+    width: 3px;
+    background-color: var(--border-color);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+/* Nó indicador da linha do tempo */
+.timeline-marker {
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background-color: var(--surface-color);
+    border: 4px solid var(--danger-color);
+}
+
+.timeline-content {
+    background-color: var(--surface-color);
+    padding: 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.timeline-date {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Caixa de alerta de sucesso (100% de Presença) */
+.success-alert-box {
+    background-color: var(--success-bg);
+    border: 1px solid rgba(46, 125, 50, 0.2);
+    padding: 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    color: #1b5e20;
+    box-shadow: var(--shadow);
+}
+
+.alert-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Container das mensagens para dar um espaçamento do topo */
+.messages-container {
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+/* Base do Alerta */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    font-weight: bold;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow);
+}
+
+/* Estilo específico para o tipo 'success' que enviamos na View */
+.alert-success {
+    background-color: #e6f4ea; /* Verde bem suave */
+    color: var(--success-color);
+    border-color: rgba(43, 138, 62, 0.2);
+}

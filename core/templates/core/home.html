@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %} Chamada Digital - Ínicio {% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h2>Lançamento de Frequência Diária</h2>
+        {% if selected_classroom %}
+            <p class="subtitle">Disciplina: <strong>{{ selected_classroom.discipline.name }}</strong></p>
+        {% endif %}
+        <div class="classroom-selection">
+            <form method="GET" id="classroom-filter">
+                {{ filter_form.class_room.label_tag }}
+                {{ filter_form.class_room }}
+            </form>
+        </div>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ formset.management_form }}
+
+    <div class="table-container">
+        <table class="table-roll-call">
+            <thead>
+                <tr>
+                   <th>Nome do Estudante</th>
+                   <th class="text-center">Frequência</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for form in formset %}
+                    <tr>
+                        <td>
+                            {{ form.registration.as_hidden }}
+                            <a href="{% url 'core:student' form.initial.registration.id %}">
+                                <strong>{{ form.initial.registration.student.name }}</strong>
+                            </a>
+                            <br>
+                            <small style=" color: var(--text-muted);">
+                               Número de Matricula: <code>{{ form.initial.registration.student.registration_number }}</code>
+                            </small>
+                        </td>
+                        <td class="text-center">
+                            <div class="attendance-control">
+                                {{ form.is_absent }}
+                                <label for="{{ form.is_absent.id_for_label }}" class="attendance-label">
+                                    <span class="status-presente">Presente</span>
+                                    <span class="status-falta">Faltou</span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="text-center empty-message">
+                        Nenhum estudante vinculado a esta listagem de chamada.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn-submit">Salvar Chamada</button>
+    </div>
+    </form>
+{% endblock %}
